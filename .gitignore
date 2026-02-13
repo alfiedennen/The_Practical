@@ -1,0 +1,23 @@
+# WiFi credentials (use config.h.example as template)
+ThePracticalLean/config.h
+
+# Build artifacts
+ThePracticalLean/build/
+*.bin
+*.elf
+*.map
+
+# IDE and editor
+.vscode/
+*.swp
+*.swo
+*~
+
+# Claude Code project config
+.claude/
+CLAUDE.md
+
+# OS files
+.DS_Store
+Thumbs.db
+nul

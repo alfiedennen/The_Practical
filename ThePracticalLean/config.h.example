@@ -1,0 +1,54 @@
+#ifndef CONFIG_H
+#define CONFIG_H
+
+// ═══════════════════════════════════════════════════════════════
+// THE PRACTICAL — Configuration (Lean Build)
+// ═══════════════════════════════════════════════════════════════
+//
+// BEFORE YOUR FIRST UPLOAD:
+//   1. Copy this file to config.h
+//   2. Set your WiFi credentials below
+//   3. After cutting your LED strip, set NUM_LEDS to match
+//
+
+// ─── PIN ASSIGNMENTS ─────────────────────────────────────────
+// Single encoder:
+//   Rotate = adjust intensity (or CCT when in CCT mode)
+//   Click  = cycle through lighting modes
+//   Hold 1.5s = toggle between intensity / CCT adjust
+#define ENC_CLK     4
+#define ENC_DT      5
+#define ENC_SW      6
+
+// SK6812 RGBW LED Strip
+#define LED_PIN     8
+
+// How many LEDs? Measure your cut strip.
+// ~50cm of 60 LED/m = 30 LEDs. Adjust to match.
+#define NUM_LEDS    30
+
+// OLED Display (I2C) — SSD1306 128x64
+#define OLED_SDA    1
+#define OLED_SCL    2
+#define OLED_ADDR   0x3C
+
+// ─── WIFI ────────────────────────────────────────────────────
+// Your 2.4GHz WiFi network (ESP32 does NOT support 5GHz)
+#define WIFI_SSID       "YOUR_WIFI_SSID"
+#define WIFI_PASSWORD   "YOUR_WIFI_PASSWORD"
+#define WIFI_HOSTNAME   "the-practical"
+
+// ─── LED DEFAULTS ────────────────────────────────────────────
+#define DEFAULT_INTENSITY   180     // 0-255
+#define DEFAULT_CCT         3200    // Kelvin (tungsten)
+#define CCT_MIN             2700
+#define CCT_MAX             6500
+
+// ─── TIMING ──────────────────────────────────────────────────
+#define DISPLAY_UPDATE_MS   100
+#define LED_UPDATE_MS       30
+#define SAVE_DELAY_MS       5000
+#define ENCODER_DEBOUNCE_MS 2
+#define LONG_PRESS_MS       1500    // Hold button to toggle CCT mode
+
+#endif
